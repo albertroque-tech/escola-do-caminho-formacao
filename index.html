@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola do Caminho - Mentoria Formativa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #151515;
+            --gold: #d4af37;
+            --gold-hover: #b5952f;
+            --text-light: #f5f5f5;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER / HERO --- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #111 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid #222;
+        }
+        .hero img {
+            max-width: 250px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        .hero h1 span {
+            color: var(--gold);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: #000;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- SEÇÕES GERAIS --- */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        h2 {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* --- DORES E SOLUÇÃO --- */
+        .dores-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .dores-list li {
+            background: var(--bg-card);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--gold);
+            border-radius: 0 5px 5px 0;
+            font-size: 1.1rem;
+        }
+
+        /* --- TRILHAS --- */
+        .trilhas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .card-trilha {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #222;
+        }
+        .card-trilha h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .modulo-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        .modulo-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .modulo-list strong {
+            color: var(--text-light);
+        }
+
+        /* --- DEPOIMENTOS --- */
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .depoimento-img {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .depoimento-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- PLANOS --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .price-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .price-card.destaque {
+            border: 2px solid var(--gold);
+            transform: scale(1.05);
+            background: linear-gradient(180deg, #1a1a1a 0%, var(--bg-card) 100%);
+        }
+        .badge {
+            background: var(--gold);
+            color: #000;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 20px 0;
+        }
+        .price span { font-size: 1rem; font-weight: normal; color: var(--text-muted); }
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+            flex-grow: 1;
+        }
+        .features li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .features li::before {
+            content: "✓ ";
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .price-card.destaque { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <img src="escoladocaminho.imagem.jpeg" alt="Logo Escola do Caminho">
+            <h1>Construa uma fé sólida, clara e defensável <span>sem se sentir perdido ou sobrecarregado.</span></h1>
+            <p>Resgate seus estudos da paralisação. A Escola do Caminho é uma mentoria formativa que une teologia profunda e prática ministerial com um mapa claro e acompanhamento lado a lado.</p>
+            <a href="#planos" class="btn">Quero iniciar minha jornada agora</a>
+        </div>
+    </header>
+
+    <!-- PROBLEMA -->
+    <section>
+        <div class="container">
+            <h2>Você já se sentiu um "impostor" na própria fé?</h2>
+            <ul class="dores-list">
+                <li>Medo de não saber defender o que crê na roda de amigos ou no trabalho.</li>
+                <li>Frustração ao tentar ler a Bíblia e parar por tédio ou confusão.</li>
+                <li>Uma estante cheia de livros de teologia densos que você nunca conseguiu terminar.</li>
+                <li>Insegurança para responder às perguntas difíceis dos seus filhos sobre Deus.</li>
+            </ul>
+            <p style="text-align: center; margin-top: 30px; font-size: 1.2rem;">
+                Se você vive isso, a culpa não é sua. O que faltou até hoje não foi vontade, foi um <strong>mapa claro</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- TRILHAS -->
+    <section>
+        <div class="container">
+            <h2>Um mapa estruturado em 3 Trilhas para você não se perder</h2>
+            <div class="trilhas-grid">
+                
+                <div class="card-trilha">
+                    <h3>1. A Jornada Formativa</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">O alicerce teológico. 10 módulos fundamentais para blindar a sua mente:</p>
+                    <ul class="modulo-list">
+                        <li><strong>Mod 01 - Bibliologia:</strong> A confiabilidade da Bíblia.</li>
+                        <li><strong>Mod 02 - Panorama Bíblico:</strong> A história da redenção.</li>
+                        <li><strong>Mod 03 - Teontologia:</strong> Os atributos e caráter de Deus.</li>
+                        <li><strong>Mod 04 - Cristologia:</strong> A pessoa e obra de Jesus.</li>
+                        <li><strong>Mod 05 - Pneumatologia:</strong> O agir do Espírito Santo.</li>
+                        <li><strong>Mod 06 - Soteriologia:</strong> A doutrina da salvação.</li>
+                        <li><strong>Mod 07 - Eclesiologia:</strong> O propósito da Igreja.</li>
+                        <li><strong>Mod 08 - Missiologia:</strong> A missão no mundo.</li>
+                        <li><strong>Mod 09 - Escatologia:</strong> A esperança no fim dos tempos.</li>
+                        <li><strong>Mod 10 - Apologética:</strong> Como defender a sua fé.</li>
+                    </ul>
+                </div>
+
+                <div class="card-trilha">
+                    <h3>2. Ferramentas Ministeriais</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">A teologia na prática. Destravaremos módulos estratégicos para afiar a sua liderança, como:</p>
+                    <ul class="modulo-list">
+                        <li><strong>O Caminho da Pregação:</strong> Aprenda a estruturar e entregar mensagens bíblicas.</li>
+                        <li><strong>O Ensino Transformador:</strong> Capacitação para ensinar e prepare aulas que edificam.</li>
+                    </ul>
+                    <br>
+                    <h3>3. Módulos Extras</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Biblioteca de apoio e cursos complementares para enriquecer ainda mais a sua visão de mundo.</p>
+                </div>
+
+                <div class="card-trilha">
+                    <h3>Estude no ritmo certo</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Sem ansiedade e sem acúmulo de aulas.</p>
+                    <ul class="modulo-list">
+                        <li><strong>Primeiras Semanas:</strong> Liberação semanal para construir o alicerce rápido.</li>
+                        <li><strong>A partir do 2º Mês:</strong> O ritmo passa a ser quinzenal (um módulo a cada 15 dias) para você estudar e absorver de verdade.</li>
+                    </ul>
+                    <br>
+                    <h3>Você nunca estará sozinho</h3>
+                    <ul class="modulo-list">
+                        <li>Mentorias ao Vivo Mensais</li>
+                        <li>Acompanhamento no WhatsApp</li>
+                        <li>Materiais de Fixação (PDFs e Mapas)</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section>
+        <div class="container">
+            <h2>O que dizem nossos alunos</h2>
+            <div class="depoimentos-grid">
+                <img src="imagem.dani.jpeg" alt="Depoimento Dani" class="depoimento-img">
+                <img src="imagem.micael.jpeg" alt="Depoimento Micael" class="depoimento-img">
+                <img src="imagem.aparecida.jpeg" alt="Depoimento Aparecida" class="depoimento-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos">
+        <div class="container">
+            <h2>Escolha o plano ideal para a sua jornada</h2>
+
+            <div class="pricing-grid">
+                
+                <!-- Semestral -->
+                <div class="price-card">
+                    <h3>Plano Semestral</h3>
+                    <div class="price">R$ 650<span>,00</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">*Pode parcelar em até 6x de R$ 121,94.</p>
+                    <ul class="features">
+                        <li>Acesso ao acervo de aulas (06 meses)</li>
+                        <li>Mentorias Teológicas Mensais (Ao Vivo)</li>
+                        <li>Acompanhamento no Whatsapp</li>
+                    </ul>
+                    <a href="https://pay.hotmart.com/D103432259Y?off=smorelq6" class="btn" style="width: 100%;">Assinar Semestral</a>
+                </div>
+
+                <!-- Anual -->
+                <div class="price-card destaque">
+                    <div class="badge">MAIS RECOMENDADO</div>
+                    <h3>Plano Anual</h3>
+                    <div class="price">R$ 948<span>,00</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">*Pode parcelar em até 12x de R$ 98,05.</p>
+                    <ul class="features">
+                        <li>Acesso ao acervo de aulas (12 meses)</li>
+                        <li>Mentorias Teológicas Mensais (Ao Vivo)</li>
+                        <li>Acompanhamento Individual no Whatsapp</li>
+                        <li>Acesso a todas as atualizações</li>
+                    </ul>
+                    <a href="https://pay.hotmart.com/D103432259Y?off=w2ith9el" class="btn" style="width: 100%;">Assinar Anual</a>
+                </div>
+
+                <!-- Recorrência -->
+                <div class="price-card">
+                    <h3>Plano Recorrência Mensal</h3>
+                    <div class="price">R$ 79<span>,00/mês</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">*Cobrança automática mensal, sem comprometer limite do cartão.</p>
+                    <ul class="features">
+                        <li>Acesso ao acervo de aulas enquanto assinar</li>
+                        <li>Mentorias Teológicas Mensais (Ao Vivo)</li>
+                        <li>Acompanhamento no Whatsapp</li>
+                    </ul>
+                    <a href="https://pay.hotmart.com/D103432259Y?off=lgzi0vp6" class="btn" style="width: 100%; background: transparent; border: 1px solid var(--gold); color: var(--gold);">Assinar Mensal</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="text-align: center; padding: 40px 20px; background: #000;">
+        <div class="container">
+            <p style="color: var(--text-muted); margin-bottom: 20px;">
+                <strong>Garantia Incondicional:</strong> Acesse as primeiras aulas. Se em até 7 dias você achar que não é para você, devolvemos 100% do seu investimento.
+            </p>
+            <p style="color: #666; font-size: 0.8rem;">&copy; 2026 Escola do Caminho. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
